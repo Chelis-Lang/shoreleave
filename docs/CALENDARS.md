@@ -134,17 +134,7 @@ package version, and run the Chelis tests: a changed published year that no long
 matches the rules shows up there by name, and a test that pins a horizon or a count
 needs its new value.
 
-## Weekly sync and releases
-
-The `weekly sync` workflow runs every Monday and on demand. It fetches and
-regenerates as above, then keeps the `sync/weekly` pull request equal to the result.
-When any calendar's entries differ from `main`, it runs the tests and opens or updates
-that pull request, whose body lists the changed listing lines and the test outcome;
-when they no longer differ (an upstream revert, or the change merged), it closes the
-pull request and deletes its branch. When a source fails, the run fails and opens or comments on the
-"Weekly sync failed" issue. It uses the default token for the pull request and the
-issue, so the repository must allow GitHub Actions to create pull requests; a pull
-request opened that way does not start CI until it is closed and reopened.
+## Releases
 
 Pushing a `vX.Y.Z` tag that equals the `reef.toml` version runs the `release`
 workflow: it gates on the audit and the tests, builds the package with

@@ -12,7 +12,7 @@ env:
 jobs:
   gate:
     runs-on: ubuntu-latest
-    # CHELIS_RELEASE_TOKEN grants access to release assets for installation.
+    # Chelis-Lang/chelis is public, so the default token reads its release assets.
     steps:
       - uses: actions/checkout@v6
         with:
@@ -22,14 +22,14 @@ jobs:
           fetch-depth: 0
       - name: Bootstrap chelisup
         env:
-          GH_TOKEN: ${{ secrets.CHELIS_RELEASE_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           gh release download "$CHELIS_TAG" --repo Chelis-Lang/chelis --pattern chelisup.sh --output - | sh
           echo "$HOME/.chelis/bin" >> "$GITHUB_PATH"
       - name: Install chelis toolchain
         env:
-          GITHUB_TOKEN: ${{ secrets.CHELIS_RELEASE_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           [[ "$CHELIS_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
